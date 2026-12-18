@@ -1,0 +1,58 @@
+{
+  "extractor_name": "llm_openai/gpt-oss-120b",
+  "evaluated_notes": 30,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "candidate_recall": 1.0,
+  "critical_false_negatives": 0,
+  "per_class": {
+    "candidato": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    "no_candidato": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 14
+    },
+    "revisar": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6
+    }
+  },
+  "confusion_matrix": {
+    "candidato": {
+      "candidato": 10,
+      "no_candidato": 0,
+      "revisar": 0
+    },
+    "no_candidato": {
+      "candidato": 0,
+      "no_candidato": 14,
+      "revisar": 0
+    },
+    "revisar": {
+      "candidato": 0,
+      "no_candidato": 0,
+      "revisar": 6
+    }
+  },
+  "per_criterion_accuracy": {
+    "edad": 1.0,
+    "diagnostico": 1.0,
+    "hba1c": 1.0,
+    "embarazo": 1.0,
+    "renal": 1.0,
+    "insulina": 1.0,
+    "otro_estudio": 1.0
+  },
+  "quote_verification_rate": 1.0,
+  "total_prompt_tokens": 31666,
+  "total_completion_tokens": 23465,
+  "estimated_cost_usd": 0.0
+}

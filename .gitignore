@@ -1,0 +1,43 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated data
+data/02_intermediate/*
+!data/02_intermediate/.gitkeep
+data/03_processed/*
+!data/03_processed/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Testing, linting & evaluation caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.deepeval/
+
+# Logs & temporary files
+*.log
+logs/
+*.tmp
+
+# OS & IDE
+.DS_Store
+._*
+.AppleDouble
+.vscode/

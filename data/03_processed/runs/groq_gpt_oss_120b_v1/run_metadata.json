@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-18T20:37:15.878462+00:00",
+  "mode": "evaluation",
+  "strategy": "llm",
+  "extractor_name": "llm_openai/gpt-oss-120b",
+  "evaluated_notes": 30,
+  "llm_provider": "groq",
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_temperature": 0.0
+}

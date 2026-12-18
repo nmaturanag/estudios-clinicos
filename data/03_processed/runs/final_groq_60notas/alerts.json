@@ -1,0 +1,290 @@
+[
+  {
+    "note_id": "NOTA-001",
+    "patient_id": "PAC-301",
+    "physician_id": "MED-05",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-301 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-002",
+    "patient_id": "PAC-302",
+    "physician_id": "MED-01",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-302 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-003",
+    "patient_id": "PAC-303",
+    "physician_id": "MED-04",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-303 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-006",
+    "patient_id": "PAC-306",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-306 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-007",
+    "patient_id": "PAC-307",
+    "physician_id": "MED-02",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-307 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-010",
+    "patient_id": "PAC-310",
+    "physician_id": "MED-05",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-310 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-011",
+    "patient_id": "PAC-311",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-311 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-013",
+    "patient_id": "PAC-313",
+    "physician_id": "MED-03",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-313 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: otro estudio. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-015",
+    "patient_id": "PAC-315",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-315 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: otro estudio. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-017",
+    "patient_id": "PAC-317",
+    "physician_id": "MED-01",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-317 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: embarazo. Evaluar elegibilidad.",
+    "word_count": 15,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-019",
+    "patient_id": "PAC-319",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-319 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: insulina. Evaluar elegibilidad.",
+    "word_count": 15,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-022",
+    "patient_id": "PAC-322",
+    "physician_id": "MED-02",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-322 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-023",
+    "patient_id": "PAC-323",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-323 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-024",
+    "patient_id": "PAC-324",
+    "physician_id": "MED-01",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-324 (E11): revisar. Cumple: edad, HbA1c. Faltan: diagnóstico DM2. Evaluar elegibilidad.",
+    "word_count": 14,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-025",
+    "patient_id": "PAC-325",
+    "physician_id": "MED-06",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-325 (E11): revisar. Cumple: edad, diagnóstico DM2. Faltan: HbA1c. Evaluar elegibilidad.",
+    "word_count": 14,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-029",
+    "patient_id": "PAC-329",
+    "physician_id": "MED-01",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-329 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-031",
+    "patient_id": "PAC-331",
+    "physician_id": "MED-06",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-331 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-032",
+    "patient_id": "PAC-332",
+    "physician_id": "MED-01",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-332 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-035",
+    "patient_id": "PAC-335",
+    "physician_id": "MED-02",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-335 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-036",
+    "patient_id": "PAC-336",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-336 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: función renal. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-038",
+    "patient_id": "PAC-338",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-338 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-039",
+    "patient_id": "PAC-339",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-339 (E11): revisar. Cumple: edad, diagnóstico DM2. Faltan: HbA1c. Evaluar elegibilidad.",
+    "word_count": 14,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-040",
+    "patient_id": "PAC-340",
+    "physician_id": "MED-06",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-340 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: insulina. Evaluar elegibilidad.",
+    "word_count": 15,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-041",
+    "patient_id": "PAC-341",
+    "physician_id": "MED-02",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-341 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-043",
+    "patient_id": "PAC-343",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-343 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: embarazo. Evaluar elegibilidad.",
+    "word_count": 15,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-045",
+    "patient_id": "PAC-345",
+    "physician_id": "MED-05",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-345 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: función renal. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-049",
+    "patient_id": "PAC-349",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-349 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-051",
+    "patient_id": "PAC-351",
+    "physician_id": "MED-06",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-351 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-052",
+    "patient_id": "PAC-352",
+    "physician_id": "MED-04",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-352 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-056",
+    "patient_id": "PAC-356",
+    "physician_id": "MED-03",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-356 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-057",
+    "patient_id": "PAC-357",
+    "physician_id": "MED-01",
+    "result": "candidato",
+    "message": "EST-01 | Paciente PAC-357 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.",
+    "word_count": 16,
+    "action": "pendiente"
+  },
+  {
+    "note_id": "NOTA-058",
+    "patient_id": "PAC-358",
+    "physician_id": "MED-02",
+    "result": "revisar",
+    "message": "EST-01 | Paciente PAC-358 (E11): revisar. Cumple: edad, HbA1c. Faltan: diagnóstico DM2. Evaluar elegibilidad.",
+    "word_count": 14,
+    "action": "pendiente"
+  }
+]

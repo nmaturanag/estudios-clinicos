@@ -1,0 +1,4 @@
+run_id,extractor,notes,accuracy,macro_f1,candidate_recall,critical_fn,quote_verified_rate,prompt_tokens,completion_tokens,cost_usd
+baseline_v1,keyword_baseline,30,0.5,0.3123,0.0,10,1.0,0,0,0.0
+groq_gpt_oss_120b_v1,llm_openai/gpt-oss-120b,30,1.0,1.0,1.0,0,1.0,31666,23465,0.0
+ollama_qwen2.5_3b_v1,llm_qwen2.5:3b,30,0.3,0.235,0.0,1,0.6048,31674,5951,0.0
