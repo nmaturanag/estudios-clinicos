@@ -80,7 +80,7 @@ Al correr el pipeline configurado por defecto (`openai/gpt-oss-120b` en Groq) so
 Para cumplir con el análisis de errores por criterio, se documentan tres patrones concretos observados durante la evaluación sobre las 30 notas etiquetadas (uno usando el *baseline* de reglas y dos con el modelo local `qwen2.5:3b`):
 
 1. **Ceguera a negaciones en `keyword_baseline` (`insulina`: 27/30 errores; `embarazo`: 6/30 errores):**
-   Al buscar coincidencias literales de palabras clave, el *baseline* interpretó frases negativas (*«No usa insulina»*, *«Sin insulina»*, *«descarta embarazo»*) como exclusiones. Esto provocó que los **10 candidatos reales** fueran descartados erróneamente como `no_candidato` (`critical_fn = 10`).
+   Al buscar coincidencias literales de palabras clave, el *baseline* interpretó frases negativas (*«No usa insulina»*, *«Sin insulina»*, *«descarta embarazo»*) como exclusiones. Esto provocó que los **10 candidatos reales** fueran descartados erróneamente como `no_candidato` (`critical_fn = 10`). Nota: este es uno de los errores observados en el modo baseline, no el único.
 
 2. **Falla en evaluación de rangos numéricos en el modo local (`ollama_qwen2.5:3b` — `edad`: 15/30 errores):**
    El modelo local de 3B cometió errores aritméticos básicos al evaluar el rango etario de inclusión (40–75 años), clasificando 11 edades válidas como `no_cumple`, 3 como `no_aplica` (etiqueta inválida para inclusión) y 1 fuera de rango como `cumple` (`NOTA-021`). Este patrón causó el único falso negativo crítico del modelo local en **`NOTA-035`** (`candidato -> no_candidato`).
@@ -153,10 +153,10 @@ uv run ruff check .
 
 ### Inspección visual paso a paso
 
-El notebook **`notebooks/02_pipeline_inspector.ipynb`** permite seleccionar cualquier `nota_id` y visualizar cada etapa con resaltado HTML: detecciones de Regex, entidades crudas de spaCy + *allowlist*, `RedactedNote`, *prompt* exacto enviado al LLM, citas verificadas, decisión contra `etiquetas.csv` y tarjeta del aviso al médico.
+El notebook **`notebooks/01_pipeline_inspector.ipynb`** permite seleccionar cualquier `nota_id` y visualizar cada etapa con resaltado HTML: detecciones de Regex, entidades crudas de spaCy + *allowlist*, `RedactedNote`, *prompt* exacto enviado al LLM, citas verificadas, decisión contra `etiquetas.csv` y tarjeta del aviso al médico.
 
 ```bash
-uv run --with jupyter jupyter notebook notebooks/02_pipeline_inspector.ipynb
+uv run --with jupyter jupyter notebook notebooks/01_pipeline_inspector.ipynb
 ```
 
 ---
@@ -186,7 +186,7 @@ estudios-clinicos/
 │       ├── evaluation_comparison.csv
 │       └── runs/
 ├── docs/
-│   └── architecture.png
+│   └── architecture.jpeg
 ├── notebooks/
 │   └── 01_pipeline_inspector.ipynb
 ├── scripts/
@@ -217,7 +217,7 @@ estudios-clinicos/
 | `data/01_raw/` | Datos originales del desafío sin modificar (`notas_clinicas.csv`, `etiquetas.csv`, `criterios_EST-01.md`). |
 | `data/02_intermediate/` | Caché local de notas anonimizadas. |
 | `data/03_processed/` | Tabla comparativa (`evaluation_comparison.csv`) y carpetas inmutables por corrida en `runs/`. |
-| `docs/` | Diagrama de arquitectura del pipeline (`architecture.png`). |
+| `docs/` | Diagrama de arquitectura del pipeline (`architecture.jpeg`). |
 | `notebooks/` | Inspector visual etapa por etapa (`01_pipeline_inspector.ipynb`). |
 | `scripts/` | Puntos de entrada CLI para ejecutar *screening* (`run_screening.py`) y evaluación (`run_evaluation.py`). |
 | `src/clinical_screener/` | Paquete principal: configuración (`config.py`), orquestador (`pipeline.py`), contratos Pydantic (`schemas/`), anonimización (`privacy/`), conectores (`llm/`), estrategias (`extraction/`), reglas deterministas (`postprocessing/`), métricas (`evaluation/`) y carga/guardado (`io/`). |
