@@ -114,7 +114,7 @@ Para cumplir con el análisis de errores por criterio, se documentan tres patron
 
 ### Requisitos previos
 
-* Python `>= 3.10`
+* Python `>= 3.12`
 * [`uv`](https://docs.astral.sh/uv/) para gestión de dependencias y entorno virtual
 * API key gratuita de [Groq](https://console.groq.com/keys) (sin tarjeta de crédito) o [Ollama](https://ollama.com/) para ejecución local offline.
 

@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "clinical-screener"
 version = "0.1.0"
 description = "Clinical trial eligibility assistant with local PII redaction."
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "es-core-news-md",
     "openai>=3.72.0",
@@ -31,7 +31,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 80
-target-version = "py310"
+target-version = "py312"
 
 [tool.uv.sources]
 es-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" }
