@@ -17,19 +17,19 @@ El pipeline está dividido en **tres capas** (`src/clinical_screener/`), diseña
 ### Decisiones de diseño
 
 * **Anonimización híbrida: Regex + NER (`privacy/`):**
-  Las expresiones regulares (`RegexRedactor`) son rápidas y precisas para datos con formato estructurado (RUT, correos electrónicos y teléfonos), pero no generalizan bien para detectar nombres propios escritos en texto libre sin depender de encabezados fijos. Por eso se agregó un modelo NER local (`spaCy`, `es_core_news_md`) que detecta nombres de personas en cualquier parte de la nota, acompañado de una *allowlist* clínica para evitar ocultar términos médicos o títulos de sección. Como resguardo adicional de arquitectura, `BaseExtractor.extract()` acepta exclusivamente `RedactedNote` y nunca `RawNote`, evitando que una nota cruda se salte por error esta etapa local antes de la extracción (aunque la ausencia total de PII sigue dependiendo de la cobertura del regex y del NER).
+  Las expresiones regulares (`RegexRedactor`) son rápidas y precisas para datos con formato estructurado (RUT, correos electrónicos y teléfonos), pero no generalizan bien para detectar nombres propios escritos en texto libre. Por eso se agregó un modelo NER local (`spaCy`, `es_core_news_md`) que detecta nombres de personas en cualquier parte de la nota, acompañado de una *allowlist* clínica para evitar ocultar términos médicos o títulos de sección. Como resguardo adicional de arquitectura, `BaseExtractor.extract()` acepta exclusivamente `RedactedNote` y nunca `RawNote`, evitando que una nota cruda se salte por error esta etapa local antes de la extracción (aunque la ausencia total de PII sigue dependiendo de la cobertura del regex y del NER).
 
 * **Extracción con tres estrategias intercambiables (`extraction/` y `llm/`):**
   Tanto el extractor por reglas como los extractores LLM implementan la misma interfaz (`BaseExtractor`) y pasan exactamente por el mismo postprocesamiento y evaluación. Se diseñaron tres opciones para cubrir distintos requisitos de evaluación, privacidad y desempeño sin cambiar el código:
-  * **Reglas simples / *baseline* (`KeywordBaselineExtractor`):** línea base determinista exigida en R8 que permite cuantificar de forma transparente dónde fallan las palabras clave (negaciones y lenguaje clínico indirecto).
-  * **Modelo local (`Ollama`, `qwen2.5:3b`):** alternativa 100 % *offline* para entornos donde ningún texto puede salir del equipo local, y punto de comparación real para medir el *trade-off* entre modelos más capaces y rendimiento de la aplicación.
-  * **Modelo externo (`Groq`, `openai/gpt-oss-120b`):** configuración por defecto que aporta la capacidad necesaria para resolver este caso de uso (`F1 = 1.0`, `critical_fn = 0` en las 30 notas de ejemplo), operando siempre sobre texto previamente anonimizado y a costo `$0` en capa gratuita.
+  * **Reglas simples / *baseline* (`KeywordBaselineExtractor`):** línea base determinista exigida en R8 que permite cuantificar dónde fallan las palabras clave (negaciones y lenguaje clínico indirecto).
+  * **Modelo local (`Ollama`, `qwen2.5:3b`):** alternativa 100 % *offline* para entornos donde ningún texto puede salir del equipo local, y punto de referencia para medir el rendimiento de modelos *online* más capaces.
+  * **Modelo externo (`Groq`, `openai/gpt-oss-120b`):** configuración por defecto que aporta la capacidad necesaria para resolver este caso de uso (`F1 = 1.0`, `critical_fn = 0` en las 30 notas de ejemplo), operando siempre sobre texto previamente anonimizado y a costo `$0`.
 
-* **Postprocesamiento 100 % determinista (`postprocessing/`):**
+* **Postprocesamiento determinista (`postprocessing/`):**
   La redacción del aviso se hace de forma programática, y la decisión final se delega a un médico.
   * `QuoteVerifier`: exige que cada cita para `cumple` o `no_cumple` exista literalmente en `RedactedNote.text`; si el modelo la inventa o parafrasea, el criterio se degrada automáticamente a `sin_info` (R3 / R5).
   * `DecisionEngine`: aplica las reglas de precedencia de EST-01, normaliza `embarazo -> no_aplica` según sexo biológico (`N231`) y asigna el código CIE-10 `E11` cuando corresponde.
-  * `AlertBuilder`: genera el aviso mediante una plantilla controlada de máximo 60 palabras usando solo `PAC-###`, vuelve a validar ausencia de PII con `RegexRedactor` e inicializa el estado de seguimiento (`pendiente`), exponiendo `record_action()` para registrar programáticamente la acción del médico (`visto`, `acepto_evaluar`, `descarto`) desde una interfaz o integración externa.
+  * `AlertBuilder`: genera el aviso mediante una plantilla controlada de máximo 60 palabras usando solo `PAC-###`, vuelve a validar ausencia de PII con `RegexRedactor` e inicializa el estado de seguimiento (`pendiente`), exponiendo `record_action()` para registrar la acción del médico (`visto`, `acepto_evaluar`, `descarto`) desde una interfaz o integración externa.
 
 ---
 
@@ -48,14 +48,14 @@ El pipeline está dividido en **tres capas** (`src/clinical_screener/`), diseña
 
 ### Métricas elegidas y justificación
 
-Dado que el costo de los errores en tamizaje clínico es **asimétrico** (R5 y CA1 penalizan mucho más perder un candidato que pedir revisión manual), la evaluación se estructura en **dos niveles**:
+Dado que el costo de los errores es **asimétrico** (es peor perder un candidato que pedir revisión manual), la evaluación se estructura en **dos niveles**:
 
-1. **Restricción primaria de seguridad clínica (asimétrica — R5 / CA1):**
+1. **Métricas principales (asimétrica — R5 / CA1):**
    * **`critical_fn` (Falsos Negativos Críticos):** número de pacientes etiquetados como `candidato` que fueron descartados como `no_candidato`. Es el error más grave del problema y CA1 exige que sea `0`.
    * **`candidate_recall`:** proporción de candidatos reales identificados directamente como `candidato` (sin caer en `revisar` ni en `no_candidato`).
    * **`quote_verified_rate`:** proporción de criterios respaldados por una cita literal verificada por `QuoteVerifier` (CA2 exige `1.0` en la salida final).
-2. **Métrica secundaria de desempeño global (desempate y control de fatiga de alertas):**
-   * **`macro_f1` (y `accuracy` como referencia):** un modelo trivial que enviara todas las notas a `revisar` cumpliría `critical_fn = 0`, pero saturaría al médico. Una vez satisfecha la restricción de seguridad, `macro_f1` mide el desempeño equilibrado en las tres clases desbalanceadas (`10 candidato`, `14 no_candidato`, `6 revisar`), penalizando tanto la fatiga de alertas como la incapacidad de detectar notas incompletas.
+2. **Métrica secundaria de desempeño global (desempate):**
+   * **`macro_f1` (y `accuracy` como referencia):** un modelo trivial que enviara todas las notas a `revisar` cumpliría `critical_fn = 0`, pero saturaría al médico. Una vez satisfecha la restricción de seguridad, `macro_f1` mide el desempeño equilibrado en las tres clases desbalanceadas (`10 candidato`, `14 no_candidato`, `6 revisar`), penalizando tanto alertas excesivas como la incapacidad de detectar notas incompletas.
 
 ### Comparativa en las 30 notas etiquetadas (`data/03_processed/evaluation_comparison.csv`)
 
@@ -107,9 +107,12 @@ Para cumplir con el análisis de errores por criterio, se documentan tres patron
 
 ## 6. Límites Conocidos y Posibles Mejoras
 
-* **Tamaño muestral sintético:** Un `F1 = 1.0` sobre 30 notas ficticias valida la arquitectura, pero no garantiza cero errores en fichas reales con abreviaturas locales, errores tipográficos o contradicciones entre evoluciones. Por ello siguen siendo obligatorios `QuoteVerifier`, `DecisionEngine` y la revisión médica final.
-* **NER generalista vs. NER clínico:** `es_core_news_md` (~40 MB) fue elegido por ser liviano y rápido, sin requerir PyTorch (~2 GB). Sin embargo, al estar entrenado en corpus de noticias, tiende a etiquetar encabezados clínicos como entidades y depende de una *allowlist*. En producción hospitalaria debería reemplazarse `NerRedactor` por un Transformer entrenado en corpus clínico en español (**MEDDOCAN / BETO**).
-* **Persistencia de avisos:** El estado de respuesta del médico (`visto`, `acepto_evaluar`, `descarto`) está modelado en `AlertBuilder.record_action()` y serializado en JSON. En un entorno clínico real se almacenaría en una base de datos y se integraría como notificación dentro de la ficha clínica electrónica (EHR).
+## 6. Límites Conocidos y Posibles Mejoras
+
+* **NER generalista vs. NER clínico (sensibilidad a formato):** `es_core_news_md` (~40 MB) fue elegido por ser liviano y rápido sin requerir PyTorch (~2 GB). Sin embargo, al estar entrenado en corpus de noticias, depende de una *allowlist* para no ocultar términos clínicos y es sensible a cambios de capitalización: en las pruebas de estrés (`notebooks/02_stress_test_cases.ipynb`, caso `STRESS-02`), dejó pasar un nombre completo escrito en mayúsculas (`RODRIGO ANDRÉS MUÑOZ VERA`). En producción debería reemplazarse `NerRedactor` por un Transformer entrenado en dominio clínico en español (**MEDDOCAN / BETO**).
+* **Persistencia e integración de avisos:** El estado de respuesta del médico (`visto`, `acepto_evaluar`, `descarto`) está modelado en `AlertBuilder.record_action()` y serializado en JSON. En un entorno clínico real se almacenaría en una base de datos y se integraría como notificación dentro de la ficha clínica electrónica (EHR).
+* **Análisis de una sola nota por vez:** El asistente revisa cada nota de forma aislada, sin consultar controles anteriores ni resultados de laboratorio del mismo paciente, cruzar el historial completo reduciría revisiones innecesarias.
+* **Reglas del estudio fijas en el código:** Los 7 criterios de EST-01 y la fecha de referencia (`16-12-2026`) están definidos directamente en `prompts.py` y `decision_engine.py`. Para agregar nuevos estudios clínicos sin modificar código, esas reglas deberían cargarse desde un archivo de configuración externo (JSON o YAML).
 
 ---
 
@@ -233,7 +236,7 @@ estudios-clinicos/
 
 ### 11. Resultados sobre el universo completo (60 notas) y ejemplos de aviso
 
-Al ejecutar el flujo completo con la configuración por defecto (`groq` / `openai/gpt-oss-120b`, corrida `data/03_processed/runs/final_groq_60notas/`) sobre las 60 notas del desafío (30 etiquetadas y 30 sin etiqueta), se obtuvieron **32 avisos** (0 avisos para `no_candidato`, 0 fugas de PII por regex y 0 citas no literales):
+Al ejecutar el flujo completo con la configuración por defecto (`groq` / `openai/gpt-oss-120b`, corrida `data/03_processed/runs/final_groq_60notas/`) sobre las 60 notas del desafío (30 etiquetadas y 30 sin etiqueta), se obtuvieron **32 avisos** (0 avisos para `no_candidato`, 0 fugas de PII y 0 citas no literales):
 
 | Resultado | Etiquetadas (30) | Sin etiqueta (30) | Total (60) | Avisos generados |
 | :--- | :---: | :---: | :---: | :---: |
