@@ -88,7 +88,10 @@ Para cumplir con el análisis de errores por criterio, se documentan tres patron
 3. **Parafraseo de citas en el modo local (`ollama_qwen2.5:3b` — `quote_verified_rate = 0.6048`):**
    En 83 de 210 criterios evaluados (~2,8 por nota), el modelo de 3B alteró palabras al copiar las citas o repitió valores del ejemplo JSON del *system prompt* (`hba1c -> sin_info` en 27 casos, `embarazo -> no_aplica` en 6 mujeres ≤ 50 años). Como `QuoteVerifier` degrada toda cita no literal a `sin_info`, esto provocó una cascada artificial hacia `revisar` en candidatos válidos (ej. `NOTA-003`, `NOTA-006`, `NOTA-010`, `NOTA-022`), dejando `candidate_recall = 0.0`.
 
-**Nota:** Al ejecutar el programa con el extractor online (modelo `openai/gpt-oss-120b`) vía Groq, se registraron **0 errores** sobre las 30 notas etiquetadas (`accuracy = 1.0`, `macro_f1 = 1.0`, `critical_fn = 0`, `quote_verified_rate = 1.0`). Esto confirma que las fallas anteriores se debían a las limitaciones de las reglas simples y a la baja capacidad del modelo de 3B.
+4. **Sensibilidad del NER a formato de los nombres (pruebas adicionales):**
+   En `notebooks/02_stress_test_cases.ipynb`, `es_core_news_md` dejó pasar nombres propios escritos completamente en mayúsculas (ej. `RODRIGO ANDRÉS MUÑOZ VERA` en `STRESS-02`). Para solucionar estos problemas en producción, usaría un modelo NER más fuerte, preferiblemente entrenado en datos clínicos (ej. corpus MEDDOCAN).
+
+**Nota:** Al ejecutar el programa con el modelo online (`openai/gpt-oss-120b`) vía Groq, se registraron **0 errores** sobre las 30 notas etiquetadas (`accuracy = 1.0`, `macro_f1 = 1.0`, `critical_fn = 0`, `quote_verified_rate = 1.0`). El error 1 es usando el baseline, y los errores 2 y 3 son usando un modelo local. El error 4 es con el modelo online, pero con un caso de prueba generado adicional a los que venían en el proyecto.
 
 ---
 
@@ -222,3 +225,34 @@ estudios-clinicos/
 | `scripts/` | Puntos de entrada CLI para ejecutar *screening* (`run_screening.py`) y evaluación (`run_evaluation.py`). |
 | `src/clinical_screener/` | Paquete principal: configuración (`config.py`), orquestador (`pipeline.py`), contratos Pydantic (`schemas/`), anonimización (`privacy/`), conectores (`llm/`), estrategias (`extraction/`), reglas deterministas (`postprocessing/`), métricas (`evaluation/`) y carga/guardado (`io/`). |
 | `tests/` | Pruebas unitarias (`test_privacy.py`, `test_postprocessing.py`) y criterios de aceptación CA1–CA6 (`test_acceptance.py`). |
+
+## 10. Uso de IA
+
+* **IA en la solución:** El LLM se usa en la extracción de los 7 criterios y citas textuales sobre el texto previamente anonimizado (`temperature = 0.0`). Ninguna decisión clínica (`candidato` / `no_candidato` / `revisar`), verificación de citas ni redacción de alertas se delega a un LLM (esa parte es determinista).
+* **IA en el desarrollo:** Se utilizó un asistente de IA como apoyo para iterar en el diseño, documentación, pruebas y diagnóstico de errores.
+
+### 11. Resultados sobre el universo completo (60 notas) y ejemplos de aviso
+
+Al ejecutar el flujo completo con la configuración por defecto (`groq` / `openai/gpt-oss-120b`, corrida `data/03_processed/runs/final_groq_60notas/`) sobre las 60 notas del desafío (30 etiquetadas y 30 sin etiqueta), se obtuvieron **32 avisos** (0 avisos para `no_candidato`, 0 fugas de PII por regex y 0 citas no literales):
+
+| Resultado | Etiquetadas (30) | Sin etiqueta (30) | Total (60) | Avisos generados |
+| :--- | :---: | :---: | :---: | :---: |
+| `candidato` | 10 | 10 | **20** | 20 |
+| `revisar` | 6 | 6 | **12** | 12 |
+| `no_candidato` | 14 | 14 | **28** | 0 |
+| **Total** | **30** | **30** | **60** | **32** |
+
+**Ejemplos de avisos generados (`alerts.json`):**
+
+* **Caso `candidato` (`NOTA-001` | `PAC-301` | 16 / 60 palabras | estado inicial: `pendiente`):**
+  > `EST-01 | Paciente PAC-301 (E11): posible candidato. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: ninguno. Evaluar elegibilidad.`
+
+* **Caso `revisar` (`NOTA-013` | `PAC-313` | 16 / 60 palabras | estado inicial: `pendiente`):**
+  > `EST-01 | Paciente PAC-313 (E11): revisar. Cumple: edad, diagnóstico DM2, HbA1c. Faltan: otro estudio. Evaluar elegibilidad.`
+
+### 12. Links útiles del repositorio
+
+* Tabla comparativa de estrategias: [`data/03_processed/evaluation_comparison.csv`](data/03_processed/evaluation_comparison.csv)
+* Corrida completa de 60 notas y 32 avisos: [`data/03_processed/runs/final_groq_60notas/`](data/03_processed/runs/final_groq_60notas/)
+* Inspector paso a paso: [`notebooks/01_pipeline_inspector.ipynb`](notebooks/01_pipeline_inspector.ipynb)
+* Pruebas de estrés (PII, negaciones, abreviaturas y bordes): [`notebooks/02_stress_test_cases.ipynb`](notebooks/02_stress_test_cases.ipynb)
